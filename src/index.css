@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer components {
+    /* Навігація */
+    .nav-link {
+        @apply text-graphite-dark hover:text-graphite-dark-blue transition-colors;
+    }
+
+    .nav-link-active {
+        @apply text-graphite-dark-blue border-b-2 border-mint pb-1;
+    }
+
+    /* Клас для карток-віджетів */
+    .widget-card {
+        @apply flex-1 min-w-max flex items-center gap-4 p-4 bg-mint shadow-md rounded-lg max-w-[280px] w-full md:w-auto;
+    }
+
+    /* Клас для іконки всередині віджета */
+    .widget-icon-wrapper {
+        @apply w-[50px] h-[50px] bg-mint-very-light rounded-[12px] shadow-lg flex items-center justify-center overflow-hidden;
+    }
+
+    /* Класи для назви та значення віджета*/
+    .widget-title {
+        @apply whitespace-nowrap text-item-text text-graphite-dark font-medium uppercase tracking-wide;
+    }
+
+    .widget-value {
+        @apply text-3xl font-bold text-item-numbers text-graphite-dark-blue leading-none mt-1;
+    }
+
+    /* Розділення клолонок віджета */
+    .widget-icon-column {
+        @apply flex items-center justify-center shrink-0 h-full;
+    }
+
+    .widget-info-column {
+        @apply flex flex-col items-start flex-1 w-full py-1;
+    }
+
+    /* Статуси для таблиці */
+    .status-badge-in {
+        @apply inline-block px-2 py-1 bg-mint-very-dark text-white rounded text-[10px] uppercase tracking-wider font-bold;
+    }
+
+    .status-badge-out {
+        @apply inline-block px-2 py-1 bg-graphite-dark text-white rounded text-[10px] uppercase tracking-wider font-bold;
+    }
+
+    /* Стилі для пагінації */
+    .page-btn {
+        @apply w-8 h-8 flex items-center justify-center bg-white border border-graphite-light rounded shadow-sm text-pagination text-graphite-dark hover:bg-graphite-very-light transition-colors;
+    }
+
+    .page-btn-active {
+        @apply w-8 h-8 flex items-center justify-center bg-mint-very-dark text-white border border-graphite-dark-blue rounded text-pagination font-bold shadow-sm;
+    }
+
+    /* Базовий контейнер паркомісця (всі структурні налаштування) */
+    .spot-card-free {
+        @apply flex flex-col items-center w-fit h-fit bg-graphite-very-light border-mint-dark border-4 rounded-[2px] overflow-hidden;
+    }
+
+    .spot-card-occupied {
+        @apply flex flex-col items-center w-fit h-fit bg-graphite-very-light border-graphite-dark border-4 rounded-[2px] overflow-hidden;
+    }
+
+    /* Блок із текстом паркомісця */
+    .spot-label {
+        @apply w-fit h-fit text-body text-graphite-dark-blue py-0.5;
+    }
+
+    /* Контейнер для картинки паркомісця */
+    .spot-img-wrapper {
+        @apply w-full h-fit border-t-4 flex justify-center;
+    }
+
+    /* Сама картинка паркомісця */
+    .spot-img {
+        @apply w-full object-cover;
+    }
+}
