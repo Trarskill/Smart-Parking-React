@@ -7,10 +7,17 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Залежності
+node_modules/
+
+# Збірка
+dist/
+build/
+
+# Файли середовища (ключі, паролі)
+.env
+.env.local
+.env.*
 
 # Editor directories and files
 .vscode/*

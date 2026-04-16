@@ -1,11 +1,15 @@
 import ParkingSpot from '../components/ParkingSpot';
 
-export default function ParkingMap({ spots, onSpotClick, seconds }) {
+export default function ParkingMap({ spots, onSpotClick, seconds, isConnected }) {
     return (
         <main className="w-full max-w-[1200px] min-h-screen bg-graphite-very-light mx-auto rounded-lg px-0 py-6 md:p-8 border-y md:border border-graphite-very-light">
             <div className="text-center mb-4 px-4 md:px-0">
                 <h1 className="text-3xl font-bold text-graphite-dark-blue mb-2">Карта секторів паркінга</h1>
-                <p className="text-graphite-dark text-sm">Система працює стабільно. Оновлено: {seconds} сек. тому</p>
+                <p className={`text-sm ${isConnected ? 'text-graphite-dark' : 'text-red-500 font-bold'}`}>
+                    {isConnected
+                        ? `Система працює стабільно. Оновлено: ${seconds} сек. тому`
+                        : "⚠️ З'єднання нестабільне. Очікування даних..."}
+                </p>
             </div>
 
             <div className="bg-graphite-light shadow-md rounded-lg p-4 md:p-6 mx-4 md:mx-0 border border-graphite-light">

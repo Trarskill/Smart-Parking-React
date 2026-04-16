@@ -31,12 +31,20 @@ Smart Parking React — це React/Vite додаток для імітації �
 
 ## Запуск проекту
 
-В терміналі, у кореневій папці проєкту, виконати наступні команди:
+Відкриваємо паралельно 2 термінали, у папці backend та frontend, виконати наступні команди:
 
+ - Спочатку запускаємо серверну частину
 ```bash
-npm install
+ cd backend
+ npm install
+ npm run dev
+```
 
-npm run dev
+ - Далі запускаємо веб-частину
+```bash
+ cd frontend
+ npm install
+ npm run dev
 ```
 
 Далі відкрити у браузері адресу, яку покаже Vite (наприклад, http://localhost:5173)

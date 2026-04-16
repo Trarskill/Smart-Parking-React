@@ -1,12 +1,16 @@
 import Widget from '../components/Widget';
 import LogTable from '../components/LogTable';
 
-export default function Statistics({ total, available, rate, logs, avgTime, seconds }) {
+export default function Statistics({ total, available, rate, logs, avgTime, seconds, isConnected }) {
   return (
     <main className="w-full max-w-[1200px] bg-graphite-very-light mx-auto rounded-lg shadow-md p-4 md:p-8 border border-graphite-very-light">
         <div className="text-center mb-4 px-4 md:px-0">
             <h1 className="text-3xl font-bold text-graphite-dark-blue mb-2">Панель статистики секторів паркінга</h1>
-            <p className="text-graphite-dark text-sm">Система працює стабільно. Оновлено: {seconds} сек. тому</p>
+            <p className={`text-sm ${isConnected ? 'text-graphite-dark' : 'text-red-500 font-bold'}`}>
+                    {isConnected
+                        ? `Система працює стабільно. Оновлено: ${seconds} сек. тому`
+                        : "⚠️ З'єднання нестабільне. Очікування даних..."}
+            </p>
         </div>
         
         <section className="flex flex-wrap justify-center gap-6 mb-10">

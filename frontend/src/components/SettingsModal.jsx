@@ -10,27 +10,32 @@ export default function SettingsModal({ isOpen, onClose, currentSettings, onSave
 
   // Коли вікно відкривається, підставляємо туди актуальні налаштування з пам'яті
   useEffect(() => {
-    if (isOpen && currentSettings) {
+    if (isOpen) {
       setSpots(currentSettings.totalSpots);
       setSpeed(currentSettings.simSpeed);
       setMsg("");
     }
-  }, [isOpen, currentSettings]);
+    //
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
+  // Обробник сабміту форми
   const handleSubmit = (e) => {
     e.preventDefault();
     
     // Викликаємо функцію збереження, передаючи числа
     onSaveSettings(Number(spots), Number(speed));
     
+    // Повідомлення тримається 1.8 секунди
     setMsg("Settings applied!");
     
     setTimeout(() => {
-      setMsg("");
+      // Закриваємо вікно вже після того, як повідомлення показалося
       onClose();
-    }, 1500);
+      // Очищуємо повідомлення вже ПІСЛЯ того, як вікно зачиниться (опційно)
+      setMsg(""); 
+    }, 1800);
   };
 
   return (
