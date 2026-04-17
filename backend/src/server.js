@@ -102,11 +102,14 @@ app.post('/api/toggle', (req, res) => {
     }
 });
 
+// Додано ендпоїнт для Healthcheck Docker'а
+app.get('/health', (req, res) => {
+    res.status(200).send('OK');
+});
+
 // --- ЗАПУСК СЕРВЕРА ---
 
 const PORT = process.env.PORT || 5000;
-
-
 app.listen(PORT, () => {
     console.log(`Сервер запущено у режимі ${process.env.NODE_ENV || 'development'}`);
     console.log(`Слухаємо порт: ${PORT}`);
