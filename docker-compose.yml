@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    container_name: parking-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: parking-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    # Фронтенд запуститься тільки після успішного старту бекенду
+    depends_on:
+      - backend
+    restart: always

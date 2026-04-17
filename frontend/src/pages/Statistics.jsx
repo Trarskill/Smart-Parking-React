@@ -14,10 +14,10 @@ export default function Statistics({ total, available, rate, logs, avgTime, seco
         </div>
         
         <section className="flex flex-wrap justify-center gap-6 mb-10">
-            <Widget label="Загальна кількість місць" value={total} iconSrc="/public/icons/car.png" />
-            <Widget label="Вільних місць на разі" value={available} iconSrc="/public/icons/check.png" />
-            <Widget label="Середній час перебування" value={avgTime} unit="хв" iconSrc="/public/icons/clock.png" />
-            <Widget label="Заповненість сектора" value={rate} unit="%" iconSrc="/public/icons/arrow.png" />
+            <Widget label="Загальна кількість місць" value={total} iconSrc="/assets/icons/car.png" />
+            <Widget label="Вільних місць на разі" value={available} iconSrc="/assets/icons/check.png" />
+            <Widget label="Середній час перебування" value={avgTime} unit="хв" iconSrc="/assets/icons/clock.png" />
+            <Widget label="Заповненість сектора" value={rate} unit="%" iconSrc="/assets/icons/arrow.png" />
         </section>
         
         <section className="bg-mint-light rounded-lg p-4 md:p-6 w-full overflow-hidden">

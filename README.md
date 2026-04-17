@@ -15,32 +15,61 @@ Smart Parking React — це React/Vite додаток для імітації �
 
 ## Технології
 
+**Frontend:**
 - React 19
 - Vite
 - React Router DOM
 - Tailwind CSS
 - ESLint
 
+**Backend:**
+- Node.js (v24 Alpine)
+- Express.js
+- CORS
+
+**DevOps & Інфраструктура:**
+- Docker & Docker Compose
+
 ## Структура проекту
 
-- src/App.jsx — основний компонент з маршрутизацією
-- src/hooks/useParkingSystem.js — логіка симуляції паркінгу
-- src/components/ — UI-компоненти (Header, SettingsModal, LogTable, Widget, тощо)
-- src/pages/ — сторінки (Statistics, ParkingMap, About)
-- src/utils/randomUtils.js — утиліти для генерації номерних знаків та часу
+Проєкт розділено на дві незалежні частини (клієнт та сервер) з використанням контейнеризації:
+
+- `docker-compose.yml` — конфігурація для одночасного запуску всієї інфраструктури
+- **backend/** — Серверна частина (API)
+  - `server.js` — ініціалізація Express-сервера, ендпоїнти та глобальний стан симуляції
+  - `utils/randomUtils.js` — логіка генерації номерних знаків та розрахунків
+  - `Dockerfile` — інструкція для збірки Node.js контейнера
+- **frontend/** — Клієнтська частина (UI)
+  - `src/App.jsx` — основний компонент з маршрутизацією
+  - `src/hooks/useParkingSystem.js` — кастомний хук для взаємодії з бекендом (Polling API)
+  - `src/components/` — ізольовані UI-компоненти (Header, SettingsModal, LogTable, Widget тощо)
+  - `src/pages/` — головні екрани (Statistics, ParkingMap, About)
+  - `Dockerfile` — багатоетапна збірка (Vite + Nginx) для роздачі статики
 
 ## Запуск проекту
 
-Відкриваємо паралельно 2 термінали, у папці backend та frontend, виконати наступні команди:
+У вас є два варіанти запуску: через Docker або локально в режимі розробки.
 
- - Спочатку запускаємо серверну частину
+### Варіант 1: Запуск через Docker
+Переконайтеся, що у вас встановлено Docker Desktop.
+Переходемо у кореневу папку проєкту (там, де лежить `docker-compose.yml`) виконуємо команду:
+
+```bash
+docker-compose up --build
+```
+### Варіант 2: Локальний запуск (Development)
+Відкриваємо паралельно 2 термінали: один для папки backend, інший для frontend, та виконуємо наступні команди:
+
+ - Спочатку запускаємо серверну частину:
+ 
 ```bash
  cd backend
  npm install
  npm run dev
 ```
 
- - Далі запускаємо веб-частину
+ - Далі запускаємо веб-частину:
+
 ```bash
  cd frontend
  npm install

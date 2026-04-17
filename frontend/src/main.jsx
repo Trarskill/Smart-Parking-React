@@ -8,3 +8,6 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+console.log(`Фронтенд запущено у режимі ${import.meta.env.MODE || 'development'}`)
+console.log(`Доступний на порту: 5173`)

@@ -22,7 +22,7 @@ export default function About() {
             </article>
 
             <article className="flex-1 bg-white p-4 md:p-8 rounded-[8px] shadow-md border border-graphite-very-light flex items-center justify-center">
-                <img src="/public/img/parking-isometric.png" alt="Схема системи Smart Parking" className="w-full max-w-[500px] object-contain" />
+                <img src="/assets/img/parking-isometric.png" alt="Схема системи Smart Parking" className="w-full max-w-[500px] object-contain" />
             </article>
         </div>
     </main>

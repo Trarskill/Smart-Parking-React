@@ -104,7 +104,10 @@ app.post('/api/toggle', (req, res) => {
 
 // --- ЗАПУСК СЕРВЕРА ---
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
+
+
 app.listen(PORT, () => {
-    console.log(`Backend сервер Smart Parking запущено на порту ${PORT}`);
+    console.log(`Сервер запущено у режимі ${process.env.NODE_ENV || 'development'}`);
+    console.log(`Слухаємо порт: ${PORT}`);
 });
